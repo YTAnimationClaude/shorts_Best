@@ -1,10 +1,20 @@
 {
-  "approved": false,
-  "publish_at": "2026-12-13 18:00",
+  "approved": true,
+  "publish_at": "2026-12-12 19:45",
   "youtube": {
     "title": "8 Countries, 1 Winner. Pick Yours! 🏁",
     "description": "8 countries. 8 marbles. 1 finish line.\nPick your country before the first gate opens, then comment if you called it. 👇\n\nWant your flag in the next race? Comment it.\n\n#shorts #marblerace #countries #satisfying",
-    "tags": ["marble race", "country marble race", "marble run", "flag race", "countries", "which country wins", "simulation", "satisfying", "shorts"],
+    "tags": [
+      "marble race",
+      "country marble race",
+      "marble run",
+      "flag race",
+      "countries",
+      "which country wins",
+      "simulation",
+      "satisfying",
+      "shorts"
+    ],
     "category_id": "24",
     "made_for_kids": false,
     "synthetic_media": false
