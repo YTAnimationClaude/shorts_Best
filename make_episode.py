@@ -113,6 +113,7 @@ def main():
     ap.add_argument("--resim", action="store_true", help="ignore a cached race")
     ap.add_argument("--stills", help="comma-separated frames: render only these, with overlay")
     ap.add_argument("--no-music", action="store_true")
+    ap.add_argument("--max-frames", type=int, help="only build the first N frames (quick test)")
     a = ap.parse_args()
 
     cfg = json.loads(Path(a.episode).read_text())
@@ -128,6 +129,9 @@ def main():
         for stale in out_dir.glob("frames_*"):   # frames of a previous race are no longer valid
             shutil.rmtree(stale)
 
+    if a.max_frames:
+        bundle["n_video_frames"] = min(bundle["n_video_frames"], a.max_frames)
+        bundle["id"] += "_test"
     scale, samples = QUALITY[a.quality]
     frames_dir = out_dir / f"frames_{a.quality}"
     if a.stills:
@@ -142,7 +146,8 @@ def main():
                 ov.frame(f)
         print(f"stills written to {out_dir}")
         return
-    run_blender(bundle_path, frames_dir, scale, samples)
+    run_blender(bundle_path, frames_dir, scale, samples,
+                list(range(bundle["n_video_frames"])) if a.max_frames else None)
     mp4 = assemble(bundle, frames_dir, out_dir, not a.no_music)
     print(f"done: {mp4}")
 

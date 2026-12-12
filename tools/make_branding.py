@@ -1,11 +1,15 @@
 """Render channel-page art: 3 profile pictures, 3 banners and a video watermark.
 
-Usage: python tools/make_branding.py "MARBLE NATIONS" "8 ENTER. 1 WINS. EVERY DAY."
+Usage: python tools/make_branding.py "CHANNEL NAME" "TAGLINE" [final|all|profile|banner]
+
+`final` renders the chosen designs (profile.png, banner.png, watermark_150.png);
+`all` renders every option for comparison.
 
 Banner is 2560x1440; everything essential sits in the central 1546x423 safe area,
 which is the only part shown on phones and desktop.
 """
 import math
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -62,6 +66,9 @@ def tex_monogram(path, initials):
 
 def render(name, size, w_vis, marble_r, marbles, statics=(), center=(0.0, 0.0), samples=96, finish_y=-200.0):
     """marbles: list of (texture_path, x, y, angle). Returns an RGBA PIL image."""
+    path = OUT / "raw" / f"{name}.png"
+    if os.environ.get("BRANDING_REUSE") and path.exists():   # text-only changes need no re-render
+        return Image.open(path).convert("RGBA")
     w, h = size
     hw = 60.0
     bundle = {
@@ -99,6 +106,48 @@ def vignette(img, strength=0.55):
     ov = Image.new("RGBA", (w, h), (2, 3, 10, 255))
     ov.putalpha(small.resize((w, h), Image.BICUBIC))
     img.alpha_composite(ov)
+
+
+def profile_final():
+    """The chosen profile picture (flag cluster) plus a matching 150x150 watermark."""
+    ms = [(flag("br"), 0, 0, 0.0)]
+    for k, code in enumerate(["us", "in", "jp", "de", "mx", "tr"]):
+        a = math.pi / 2 + k * math.pi / 3
+        ms.append((flag(code), 0.56 * math.cos(a), 0.56 * math.sin(a), 0.0))
+    p = render("p3", (800, 800), 2.0, 0.27, ms, samples=128)
+    vignette(p)
+    p.convert("RGB").save(OUT / "profile.png")
+    mask = Image.new("L", (800, 800), 0)
+    ImageDraw.Draw(mask).ellipse((60, 60, 740, 740), fill=255)
+    wm = p.copy()
+    wm.putalpha(mask)
+    wm.crop((60, 60, 740, 740)).resize((150, 150), Image.LANCZOS).save(OUT / "watermark_150.png")
+
+
+def banner_final(name, tagline):
+    """The chosen banner (name left, 2x4 marbles right)."""
+    W, H, w_vis = 2560, 1440, 16.0
+    cx, cy = W // 2, H // 2
+    deco = pegs([-7.8 + 1.2 * i for i in range(14)], [-4.0, -3.1, -2.2, 2.2, 3.1, 4.0])
+    ms = [(flag(c), 0.95 + 1.1 * (i % 4), 0.56 - 1.12 * (i // 4), 0.0) for i, c in enumerate(FLAGS)]
+    ms += [(flag("gb"), -6.6, 2.7, 0.4), (flag("fr"), 6.5, -2.8, -0.3), (flag("kr"), -5.4, -3.5, 0.2),
+           (flag("ar"), 5.6, 3.4, 0.5), (flag("it"), -7.1, -1.0, -0.5), (flag("ng"), 7.2, 0.9, 0.1)]
+    b = render("b1", (W, H), w_vis, 0.5, ms, deco, samples=64)
+    vignette(b, 0.45)
+    d = ImageDraw.Draw(b)
+    if " " in name:
+        words = name.split(" ", 1)
+        f = fit(max(words, key=len), 168, 800)
+        draw_text(d, (cx - 740, cy - 108), words[0], f, WHITE, 12, "lm")
+        draw_text(d, (cx - 740, cy + 50), words[1], f, GOLD, 12, "lm")
+        draw_text(d, (cx - 736, cy + 165), tagline, fit(tagline, 44, 800), WHITE, 5, "lm")
+    else:   # one-word name: a single large line with the tagline in gold underneath
+        draw_text(d, (cx - 740, cy - 40), name, fit(name, 230, 750), WHITE, 12, "lm")
+        draw_text(d, (cx - 736, cy + 130), tagline, fit(tagline, 64, 800), GOLD, 6, "lm")
+    b.convert("RGB").save(OUT / "banner.png")
+    g = b.copy()
+    ImageDraw.Draw(g).rectangle((cx - 773, cy - 211, cx + 773, cy + 211), outline=(255, 60, 60, 255), width=5)
+    g.convert("RGB").resize((1280, 720), Image.LANCZOS).save(OUT / "banner_safe_area_check.png")
 
 
 def profile_pics(initials):
@@ -195,6 +244,9 @@ def main():
     initials = "".join(w[0] for w in name.split())[:2]
     OUT.mkdir(parents=True, exist_ok=True)
     which = sys.argv[3] if len(sys.argv) > 3 else "all"
+    if which == "final":
+        profile_final()
+        banner_final(name, tagline)
     if which in ("all", "profile"):
         profile_pics(initials)
     if which in ("all", "banner"):
