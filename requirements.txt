@@ -1,0 +1,7 @@
+bpy>=5.3        # Blender as a Python module (or use a normal Blender install)
+pymunk>=7.4
+numpy
+pillow
+# only for tools/build_assets.py:
+cairosvg
+fonttools
