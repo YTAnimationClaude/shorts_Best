@@ -1,0 +1,30 @@
+name: Connect TikTok
+
+# One-time sign-in for this channel's TikTok account. Run it once with the code empty to
+# get the sign-in link, then again with the code from the address bar.
+on:
+  workflow_dispatch:
+    inputs:
+      redirect_uri:
+        description: "Redirect URI exactly as registered in the TikTok developer app"
+        required: true
+      code:
+        description: "Leave empty the first time; then paste the code=... value from the address bar"
+        required: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Connect
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          TIKTOK_REDIRECT_URI: ${{ github.event.inputs.redirect_uri }}
+          TIKTOK_AUTH_CODE: ${{ github.event.inputs.code }}
+        run: python3 publish/publish.py connect-tiktok
