@@ -22,7 +22,7 @@ from simarena.overlay import Overlay
 from simarena.sim import camera_path, simulate
 
 ROOT = Path(__file__).resolve().parent
-QUALITY = {"draft": (1 / 3, 6), "preview": (0.5, 12), "final": (1.0, 48)}
+QUALITY = {"draft": (1 / 3, 4), "preview": (0.5, 4), "final": (1.0, 48)}   # (scale, samples)
 LENS = 85.0
 TAIL_SECONDS = 2.6   # how long the video runs after the winner crosses the line
 
@@ -36,7 +36,7 @@ def make_bundle(cfg, n_search, seed):
                          "flag_4x3": str(ROOT / "assets/flags/4x3" / f"{code}.png")})
     n = len(entrants)
     lo, hi = cfg.get("winner_seconds", [21, 28])
-    height, modules = cfg.get("course_height", 105.0), cfg.get("modules")
+    height, modules = cfg.get("course_height", 85.0), cfg.get("modules")
     if seed is not None:
         course = build_course(seed, height, modules)
         sim = simulate(course, n, seed)
@@ -67,6 +67,8 @@ def run_blender(bundle_path, frames_dir, scale, samples, frames=None):
     args = [str(bundle_path), str(frames_dir), "--scale", str(scale), "--samples", str(samples)]
     if frames:
         args += ["--frames", ",".join(map(str, frames))]
+    if samples <= 8:
+        args.append("--fast")
     try:
         import bpy  # noqa: F401
         cmd = [sys.executable, script, "--", *args]

@@ -29,6 +29,7 @@ COLORS = {  # colour, metallic, roughness, emission strength
     "funnel": ((0.55, 0.22, 1.0), 0.0, 0.35, 0.7),
     "spinner": ((1.0, 0.33, 0.04), 0.0, 0.3, 0.6),
     "wall": ((0.010, 0.013, 0.034), 0.0, 0.45, 0.0),
+    "gate": ((1.0, 0.05, 0.05), 0.0, 0.3, 0.9),
 }
 
 
@@ -42,6 +43,7 @@ def parse_args():
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--end", type=int, default=-1)
     p.add_argument("--frames", default="", help="comma-separated explicit frame list")
+    p.add_argument("--fast", action="store_true", help="cheaper light paths and denoiser, for previews")
     return p.parse_args(argv)
 
 
@@ -103,6 +105,13 @@ def build_scene(bundle, args):
     cy.adaptive_threshold = 0.03
     cy.use_denoising = True
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 2, 3
+    if getattr(args, "fast", False):
+        cy.use_adaptive_sampling = False
+        cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 2, 1, 2
+        try:
+            cy.denoising_quality = "FAST"
+        except (AttributeError, TypeError):
+            pass
     cy.caustics_reflective = cy.caustics_refractive = False
     scene.render.use_persistent_data = True
     scene.render.resolution_x = int(round(1080 * args.scale))
@@ -225,6 +234,18 @@ def build_scene(bundle, args):
         disc(0, 0, 0.16, mats["peg"], hub, DEPTH * 1.08)
         spinners.append(hub)
 
+    # ---- checkpoint gates: two half bars that retract into the walls when opened
+    gates = []
+    for g in course.get("gates", []):
+        halves = []
+        for sx in (-1, 1):
+            hub = bpy.data.objects.new("gate", None)
+            hub.location = (0, 0, g["y"])
+            scene.collection.objects.link(hub)
+            bar(sx * hw, 0, sx * 0.02, 0, 0.07, mats["gate"], hub)
+            halves.append((hub, sx))
+        gates.append(halves)
+
     # ---- marbles: the flag is projected flat onto the camera-facing side
     marbles = []
     for ent in bundle["entrants"]:
@@ -257,7 +278,7 @@ def build_scene(bundle, args):
         bsdf.inputs["Coat Roughness"].default_value = 0.06
         marbles.append(add_obj("marble_" + ent["code"], sphere, mat, (0, 0, 0)))
 
-    return scene, cam, marbles, spinners
+    return scene, cam, marbles, spinners, gates
 
 
 def main():
@@ -266,7 +287,8 @@ def main():
         bundle = json.load(f)
     sim = bundle["sim"]
     os.makedirs(args.out_dir, exist_ok=True)
-    scene, cam, marbles, spinners = build_scene(bundle, args)
+    scene, cam, marbles, spinners, gates = build_scene(bundle, args)
+    hw, fps = bundle["course"]["half_w"], sim["fps"]
 
     if args.frames:
         frames = [int(x) for x in args.frames.split(",")]
@@ -283,6 +305,10 @@ def main():
             ob.rotation_euler = (0, -sim["angle"][i][f], 0)
         for i, hub in enumerate(spinners):
             hub.rotation_euler = (0, -sim["spinner_angle"][i][f], 0)
+        for halves, t_open in zip(gates, sim.get("gate_open_t", [])):
+            k = 0.0 if t_open is None else max(0.0, min(1.0, (f / fps - t_open) / 0.2))
+            for hub, sx in halves:
+                hub.location.x = sx * hw * k
         cam.location.z = bundle["cam"][f]
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)

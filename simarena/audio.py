@@ -29,6 +29,13 @@ def _impact(kind, rng):
     if kind == "peg":      # metal ping
         f = rng.choice([1568, 1760, 1976, 2093, 2349, 2637])
         return _tone(f, 0.22, 0.045, ((1, 1.0), (2.76, 0.35), (5.4, 0.12))) * 0.42
+    if kind == "gate":     # release: low thump plus a short rising whoosh
+        n = int(0.35 * SR)
+        t = np.arange(n) / SR
+        thump = np.sin(2 * np.pi * np.cumsum(140 * np.exp(-t / 0.05) + 50) / SR) * _env(n, 0.07)
+        noise = np.random.default_rng(7).uniform(-1, 1, n)
+        whoosh = np.convolve(noise, np.ones(24) / 24, mode="same") * np.sin(np.pi * t / 0.35) ** 2
+        return thump * 0.9 + whoosh * 0.9
     if kind == "bumper":   # boing
         n = int(0.2 * SR)
         t = np.arange(n) / SR

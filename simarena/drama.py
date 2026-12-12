@@ -53,7 +53,7 @@ def score(sim, min_t, max_t):
                "pack": round(pack, 2)}
 
 
-def search(n_marbles, seeds, min_t=20.0, max_t=30.0, target_height=105.0, modules=None, log=print):
+def search(n_marbles, seeds, min_t=20.0, max_t=30.0, target_height=85.0, modules=None, log=print):
     best = None
     rejects = {}
     for seed in seeds:

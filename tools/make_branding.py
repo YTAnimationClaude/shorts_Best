@@ -77,7 +77,7 @@ def render(name, size, w_vis, marble_r, marbles, statics=(), center=(0.0, 0.0), 
         "view": {"lens": LENS, "dist": 10.0},
         "entrants": [{"code": f"m{i}", "flag_1x1": m[0]} for i, m in enumerate(marbles)],
     }
-    scene, cam, obs, _ = rb.build_scene(bundle, SimpleNamespace(samples=samples, scale=1.0))
+    scene, cam, obs, _, _ = rb.build_scene(bundle, SimpleNamespace(samples=samples, scale=1.0))
     scene.render.resolution_x, scene.render.resolution_y = w, h
     half_tan = 18.0 / LENS                      # the longer side maps to the 36 mm sensor
     long_units = w_vis if w >= h else w_vis * h / w

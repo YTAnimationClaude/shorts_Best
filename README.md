@@ -15,7 +15,7 @@ Output goes to `out/<episode id>/<episode id>.mp4`.
 
 | Step | File | What it does |
 |---|---|---|
-| Course | `simarena/course.py` | Random vertical obstacle course from a seed |
+| Course | `simarena/course.py` | Random vertical obstacle course from a seed, with checkpoint gates that regroup the field |
 | Physics | `simarena/sim.py` | 2D Pymunk simulation; records positions, collisions, camera path |
 | Race selection | `simarena/drama.py` | Simulates hundreds of seeds, keeps the most watchable race |
 | Render | `simarena/render_blender.py` | Replays the race in Blender (Cycles) |
@@ -45,7 +45,7 @@ python tools/make_covers.py out/ep001/bundle.json
 python tools/make_branding.py "CHANNEL NAME" "TAGLINE"
 ```
 
-Quality presets: `draft` (360x640, 6 samples), `preview` (540x960, 12 samples),
+Quality presets: `draft` (360x640, 4 samples), `preview` (540x960, 4 samples),
 `final` (1080x1920, 48 samples). Lower presets are upscaled to 1080x1920 and the
 overlay is always drawn at full resolution.
 

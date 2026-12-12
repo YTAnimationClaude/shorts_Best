@@ -111,10 +111,11 @@ MODULES = {
 }
 
 
-def build_course(seed, target_height=105.0, modules=None):
+def build_course(seed, target_height=85.0, modules=None, n_gates=2):
     """Return a course dict. `modules` fixes the module order; otherwise it is random."""
     rng = random.Random(seed)
-    statics, spinners, layout = [], [], []
+    statics, spinners, layout, gates = [], [], [], []
+    gate_marks = [target_height * k / (n_gates + 1) for k in range(1, n_gates + 1)]
     y = -0.6
     names = list(modules) if modules else None
     prev = None
@@ -133,6 +134,12 @@ def build_course(seed, target_height=105.0, modules=None):
                 pool = [m for m in MODULES if m != prev]
                 weights = [0.5 if m == "zigzag" else 1.0 for m in pool]
                 name = rng.choices(pool, weights)[0]
+        if names is None and gate_marks and -y >= gate_marks[0]:
+            # checkpoint: a bar across the course that holds the field, then opens
+            gate_marks.pop(0)
+            gates.append({"y": y - 0.5})
+            layout.append({"name": "gate", "y_top": y, "y_bot": y - 0.6})
+            y -= 0.6 + MODULE_GAP
         s, sp, h = MODULES[name](rng, y)
         statics += s
         spinners += sp
@@ -146,6 +153,7 @@ def build_course(seed, target_height=105.0, modules=None):
         "marble_r": MARBLE_R,
         "statics": statics,
         "spinners": spinners,
+        "gates": gates,
         "layout": layout,
         "top_y": 3.0,
         "finish_y": finish_y,

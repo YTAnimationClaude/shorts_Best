@@ -14,6 +14,8 @@ MATS = {  # material -> (collision type, elasticity, friction)
     "funnel": (CT_SOFT, 0.35, 0.1),
     "wall": (CT_WALL, 0.5, 0.05),
 }
+GATE_HOLD = 0.6      # seconds the full field waits at a gate before it opens
+GATE_TIMEOUT = 3.5   # a gate never holds the leader longer than this
 KIND = {CT_MARBLE: "marble", CT_PEG: "peg", CT_BUMPER: "bumper",
         CT_SOFT: "soft", CT_WALL: "wall", CT_SPIN: "soft"}
 
@@ -39,6 +41,12 @@ def simulate(course, n_marbles, seed, fps=30, substeps=8, gravity=10.0, max_t=75
             add_static(pymunk.Circle(static, s["r"], (s["x"], s["y"])), s["mat"])
         else:
             add_static(pymunk.Segment(static, (s["ax"], s["ay"]), (s["bx"], s["by"]), s["r"]), s["mat"])
+
+    gates = []
+    for g in course.get("gates", []):
+        shape = pymunk.Segment(static, (-hw, g["y"]), (hw, g["y"]), 0.07)
+        add_static(shape, "plank")
+        gates.append({"y": g["y"], "shape": shape, "first": None, "all": None, "open_t": None})
 
     spin_bodies = []
     for sp in course["spinners"]:
@@ -113,6 +121,19 @@ def simulate(course, n_marbles, seed, fps=30, substeps=8, gravity=10.0, max_t=75
         ranks.append(done + racing)
         if all_done_frame is not None and frame >= all_done_frame + fps:
             break
+        for g in gates:   # open once the whole field has arrived (or after a timeout)
+            if g["open_t"] is not None:
+                continue
+            ys_now = [m.position.y for m in marbles]
+            if g["first"] is None and min(ys_now) < g["y"] + 0.8:
+                g["first"] = clock["t"]
+            if g["first"] is not None and g["all"] is None and max(ys_now) < g["y"] + 2.4:
+                g["all"] = clock["t"]
+            if (g["all"] is not None and clock["t"] - g["all"] >= GATE_HOLD) or \
+                    (g["first"] is not None and clock["t"] - g["first"] >= GATE_TIMEOUT):
+                g["open_t"] = round(clock["t"], 4)
+                space.remove(g["shape"])
+                events.append([g["open_t"], 9.0, "gate", 0.0, g["y"]])
         for _ in range(substeps):
             space.step(dt)
             clock["t"] += dt
@@ -130,6 +151,7 @@ def simulate(course, n_marbles, seed, fps=30, substeps=8, gravity=10.0, max_t=75
         "x": xs, "y": ys, "angle": angs,
         "spinner_angle": spin_a,
         "finish_t": finish_t,
+        "gate_open_t": [g["open_t"] for g in gates],
         "ranks": ranks,
         "events": events,
     }
