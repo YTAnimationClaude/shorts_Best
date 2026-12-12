@@ -1,7 +1,20 @@
 {
   "id": "ep001",
   "title": "PICK YOUR COUNTRY",
-  "entrants": ["us", "br", "in", "jp", "de", "mx", "tr", "ph"],
-  "winner_seconds": [21, 28],
-  "seed_base": 1000
+  "entrants": [
+    "us",
+    "br",
+    "in",
+    "jp",
+    "de",
+    "mx",
+    "tr",
+    "ph"
+  ],
+  "winner_seconds": [
+    21,
+    28
+  ],
+  "seed_base": 1000,
+  "seed": 1351
 }

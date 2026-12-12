@@ -126,7 +126,8 @@ def main():
         bundle = json.loads(bundle_path.read_text())
         print(f"reusing cached race (seed {bundle['sim']['seed']})")
     else:
-        bundle = make_bundle(cfg, a.search, a.seed)
+        # a seed pinned in the episode file reproduces the same race without searching
+        bundle = make_bundle(cfg, a.search, a.seed if a.seed is not None else cfg.get("seed"))
         bundle_path.write_text(json.dumps(bundle))
         for stale in out_dir.glob("frames_*"):   # frames of a previous race are no longer valid
             shutil.rmtree(stale)
