@@ -1,0 +1,17 @@
+{
+  "channel": "Marblympia",
+  "timezone": "Europe/Berlin",
+  "language": "en",
+  "youtube": {
+    "channel_id": "UCQq8Uk0jpxbOrzb8MktDbOA",
+    "category_id": "24"
+  },
+  "instagram": {
+    "username": "",
+    "user_id": "",
+    "api_version": "v27.0"
+  },
+  "tiktok": {
+    "open_id": ""
+  }
+}
