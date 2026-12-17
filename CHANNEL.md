@@ -60,3 +60,22 @@ named "Marble Nations"; @SimArena; @PickYourWinner; @RollingNations;
 Rules followed for titles and line-ups: titles never name a previous winner; flag
 battles avoid pairing countries that are in an active conflict and use "battle for the
 map" wording rather than war wording; every round is decided by the physics, never edited.
+
+## Release plan for episodes 3 to 12 (times in German time)
+
+| Episode | Video | Release | State on 2026-12-17 |
+|---|---|---|---|
+| 3 | Last Country Standing: Europe | Dec 17, 17:30 | public |
+| 4 | 6 Flags Battle for 1 Map | Dec 18, 01:30 | scheduled on YouTube |
+| 5 | Last Country Standing: Asia | Dec 18, 09:30 | scheduled on YouTube |
+| 6 | 12 Countries, 1 Winner: Ice Run | Dec 18, 17:30 | scheduled on YouTube |
+| 7 | Last Country Standing: Americas + Oceania | Dec 19, 01:30 | rendered, upload on Dec 18 |
+| 8 | Germany vs France vs Italy vs Spain: 4 Flags, 1 Map | Dec 19, 09:30 | rendered, upload on Dec 18 |
+| 9 | Last Country Standing: Africa | Dec 19, 17:30 | rendered, upload on Dec 18 |
+| 10 | 12 Countries, 1 Winner: Lava Run | Dec 20, 01:30 | rendered, upload on Dec 18 |
+| 11 | 8 Flags Battle for 1 Map | Dec 20, 09:30 | rendered, upload on Dec 18 |
+| 12 | World Final | Dec 20, 17:30 | rendered, upload on Dec 19 |
+
+Uploads are spread over three days because the YouTube API allows about six uploads
+a day. Every finished video is stored on its `media/<slug>` branch; uploading one is
+`tools/publish_episode.sh <slug> - "<release time>"`.
