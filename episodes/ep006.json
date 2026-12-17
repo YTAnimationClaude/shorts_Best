@@ -1,0 +1,22 @@
+{
+  "id": "ep006",
+  "style": "race",
+  "title": "12 COUNTRIES, 1 WINNER",
+  "theme": "ice",
+  "entrants": [
+    "it",
+    "es",
+    "nl",
+    "se",
+    "pl",
+    "pt",
+    "au",
+    "za",
+    "no",
+    "sa",
+    "th",
+    "vn"
+  ],
+  "seed_base": 6000,
+  "seed": 6190
+}

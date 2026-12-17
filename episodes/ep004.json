@@ -1,0 +1,18 @@
+{
+  "id": "ep004",
+  "style": "territory",
+  "title": "WHICH FLAG TAKES OVER?",
+  "subtitle": "MOST TILES WHEN THE CLOCK HITS ZERO WINS",
+  "win_text": "TAKES THE MAP!",
+  "cta": "WHO WERE YOU ROOTING FOR?",
+  "entrants": [
+    "us",
+    "br",
+    "in",
+    "id",
+    "mx",
+    "ph"
+  ],
+  "seed_base": 4000,
+  "seed": 4183
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ep010",
+  "style": "race",
+  "title": "PICK YOUR COUNTRY: LAVA RUN",
+  "theme": "lava",
+  "entrants": [
+    "pk",
+    "bd",
+    "co",
+    "cl",
+    "pe",
+    "ma",
+    "ke",
+    "gh",
+    "my",
+    "nz",
+    "ie",
+    "gr"
+  ],
+  "seed_base": 10000,
+  "seed": 10047
+}

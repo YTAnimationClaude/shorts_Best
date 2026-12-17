@@ -1,0 +1,19 @@
+{
+  "id": "ep007",
+  "style": "ring",
+  "title": "LAST COUNTRY STANDING",
+  "cta": "DID YOUR COUNTRY SURVIVE?",
+  "qualify": 4,
+  "ring": {
+    "grow_every": 4.0
+  },
+  "subtitle": "AMERICAS + OCEANIA - TOP 4 REACH THE FINAL",
+  "win_text": "WINS THE ROUND!",
+  "group": [
+    "americas",
+    "oceania"
+  ],
+  "theme": "green",
+  "seed_base": 7000,
+  "seed": 7321
+}

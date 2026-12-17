@@ -48,3 +48,15 @@ BRANDING_REUSE=1 python tools/make_branding.py "NEW NAME" "8 ENTER. 1 WINS. EVER
 @MarbleNations (300 subscribers, 22 videos) plus at least eight other channels
 named "Marble Nations"; @SimArena; @PickYourWinner; @RollingNations;
 @NationRoll; @GlobeMarbles; @MarbleRepublic; @MarbleFlags; @NationDrop.
+
+## Formats in use (from episode 3)
+
+| Format | Episodes | On-screen hook |
+|---|---|---|
+| Elimination ring, every country in the world | 3 Europe, 5 Asia, 7 Americas + Oceania, 9 Africa, 12 World Final (top 4 of each round) | "LAST COUNTRY STANDING" |
+| Flag battle for a map | 4 (six flags), 8 (four flags), 11 (eight flags) | "WHICH FLAG TAKES OVER?" |
+| Marble race, 12 countries, themed course | 6 Ice Run, 10 Lava Run | "12 COUNTRIES, 1 WINNER" |
+
+Rules followed for titles and line-ups: titles never name a previous winner; flag
+battles avoid pairing countries that are in an active conflict and use "battle for the
+map" wording rather than war wording; every round is decided by the physics, never edited.

@@ -1,0 +1,16 @@
+{
+  "id": "ep008",
+  "style": "territory",
+  "subtitle": "MOST TILES WHEN THE CLOCK HITS ZERO WINS",
+  "win_text": "TAKES THE MAP!",
+  "cta": "WHO WERE YOU ROOTING FOR?",
+  "title": "4 FLAGS, 1 MAP",
+  "entrants": [
+    "de",
+    "fr",
+    "it",
+    "es"
+  ],
+  "seed_base": 8000,
+  "seed": 8154
+}

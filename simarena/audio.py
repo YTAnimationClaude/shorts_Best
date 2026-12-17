@@ -41,11 +41,26 @@ def _impact(kind, rng):
         t = np.arange(n) / SR
         f = 260 + 380 * (1 - np.exp(-t / 0.04))
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.06) * 0.8
+    if kind == "out":      # eliminated: quick falling "pew"
+        n = int(0.28 * SR)
+        t = np.arange(n) / SR
+        f = 180 + 900 * np.exp(-t / 0.07)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.09) * 0.75
+    if kind == "flip":     # a tile changes owner: soft pentatonic pluck
+        f = rng.choice([523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66])
+        return _tone(f, 0.12, 0.03, ((1, 1.0), (2, 0.3), (3, 0.1))) * 0.5
+    if kind == "tick":     # countdown
+        return _tone(1318.5, 0.12, 0.03, ((1, 1.0), (2, 0.5))) * 0.9
+    if kind == "buzzer":   # time is up
+        n = int(0.7 * SR)
+        t = np.arange(n) / SR
+        s = np.sign(np.sin(2 * np.pi * 196 * t)) * 0.5 + np.sin(2 * np.pi * 98 * t) * 0.5
+        return s * np.minimum(1, (0.7 - t) / 0.15) * 0.7
     f = rng.uniform(380, 520) if kind == "wall" else rng.uniform(520, 820)   # knock
     return _tone(f, 0.09, 0.02, ((1, 1.0), (2.1, 0.4))) * 0.6
 
 
-def _beat(duration, bpm=124):
+def _beat(duration, bpm=124, roots=(110.0, 87.31, 130.81, 98.0)):   # A, F, C, G
     n = int(duration * SR)
     out = np.zeros(n)
     beat = 60 / bpm
@@ -55,7 +70,6 @@ def _beat(duration, bpm=124):
     rng = np.random.default_rng(1)
     hat = rng.uniform(-1, 1, int(0.04 * SR))
     hat = np.diff(hat, prepend=0) * _env(len(hat), 0.008) * 0.35
-    roots = [110.0, 87.31, 130.81, 98.0]  # A, F, C, G
     step = 0
     t = 0.0
     while t < duration:
@@ -76,7 +90,10 @@ def _beat(duration, bpm=124):
 
 
 def build_audio(bundle, path, duration, music=True):
-    sim, course = bundle["sim"], bundle["course"]
+    sim = bundle["sim"]
+    half_w = bundle.get("course", {}).get("half_w", 2.6)
+    thin = bundle.get("audio_thin", 60)          # at most this many identical hits per second
+    level = bundle.get("audio_gain", 1.0)
     rng = random.Random(sim["seed"])
     n = int(duration * SR) + SR
     left, right = np.zeros(n), np.zeros(n)
@@ -89,26 +106,29 @@ def build_audio(bundle, path, duration, music=True):
         near = max(0.0, 1 - abs(y - cy) / (view_h * 0.75))   # quieter off-screen
         if near <= 0:
             continue
-        slot = (kind, int(t * 60))           # thin out near-simultaneous identical hits
+        slot = (kind, int(t * thin))         # thin out near-simultaneous identical hits
         if slot in last_t:
             continue
         last_t[slot] = 1
         gain = min(1.0, imp / 5.0) ** 0.7 * near
+        if kind in ("marble", "peg", "soft", "wall", "flip"):
+            gain *= level
         if gain < 0.04:
             continue
         s = _impact(kind, rng) * gain
         i = int(t * SR)
-        pan = max(-1.0, min(1.0, x / course["half_w"])) * 0.6
+        pan = max(-1.0, min(1.0, x / half_w)) * 0.6
         left[i:i + len(s)] += s * (1 - pan) / 2 * 1.4
         right[i:i + len(s)] += s * (1 + pan) / 2 * 1.4
 
     if music:
-        m = _beat(duration) * 0.20
+        mus = bundle.get("music") or {}
+        m = _beat(duration, mus.get("bpm", 124), mus.get("roots", (110.0, 87.31, 130.81, 98.0))) * 0.20
         left[:len(m)] += m
         right[:len(m)] += m
 
     # winner sting: rising bell arpeggio
-    t_win = sim["finish_t"][bundle["stats"]["winner"]]
+    t_win = bundle["stats"]["t_win"]
     for k, f in enumerate([1046.5, 1318.5, 1568.0, 2093.0, 2637.0]):
         s = _tone(f, 1.2, 0.35, ((1, 1.0), (2.0, 0.3), (3.01, 0.1))) * 0.30
         i = int((t_win + 0.07 * k) * SR)

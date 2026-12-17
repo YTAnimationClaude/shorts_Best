@@ -162,7 +162,8 @@ def camera_path(sim, course, view_h):
     path is smoothed with a centred filter: no lag, and it eases into fast drops."""
     n = sim["n_frames"]
     lo = course["floor_y"] + view_h / 2 - 0.5   # never look below the tray
-    hi = -2.3                                   # start with the grid clear of the top overlay
+    # start with the whole grid visible just below the top overlay (which covers 2.98 units)
+    hi = max(sim["y"][i][0] for i in range(len(sim["y"]))) + 0.38 - 2.98
     path = []
     for f in range(n):
         ys = [sim["y"][i][f] for i in range(len(sim["y"]))]

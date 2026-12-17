@@ -1,0 +1,16 @@
+{
+  "id": "ep005",
+  "style": "ring",
+  "title": "LAST COUNTRY STANDING",
+  "cta": "DID YOUR COUNTRY SURVIVE?",
+  "qualify": 4,
+  "ring": {
+    "grow_every": 4.0
+  },
+  "subtitle": "ASIA - TOP 4 REACH THE WORLD FINAL",
+  "win_text": "WINS ASIA!",
+  "group": "asia",
+  "theme": "red",
+  "seed_base": 5000,
+  "seed": 5173
+}

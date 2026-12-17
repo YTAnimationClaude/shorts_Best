@@ -1,0 +1,16 @@
+{
+  "id": "ep009",
+  "style": "ring",
+  "title": "LAST COUNTRY STANDING",
+  "cta": "DID YOUR COUNTRY SURVIVE?",
+  "qualify": 4,
+  "ring": {
+    "grow_every": 4.0
+  },
+  "subtitle": "AFRICA - TOP 4 REACH THE WORLD FINAL",
+  "win_text": "WINS AFRICA!",
+  "group": "africa",
+  "theme": "orange",
+  "seed_base": 9000,
+  "seed": 9132
+}

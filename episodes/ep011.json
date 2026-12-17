@@ -1,0 +1,20 @@
+{
+  "id": "ep011",
+  "style": "territory",
+  "subtitle": "MOST TILES WHEN THE CLOCK HITS ZERO WINS",
+  "win_text": "TAKES THE MAP!",
+  "cta": "WHO WERE YOU ROOTING FOR?",
+  "title": "8 FLAGS, 1 MAP",
+  "entrants": [
+    "jp",
+    "kr",
+    "tr",
+    "ng",
+    "eg",
+    "ar",
+    "vn",
+    "ca"
+  ],
+  "seed_base": 11000,
+  "seed": 11033
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ep003",
+  "style": "ring",
+  "title": "LAST COUNTRY STANDING",
+  "subtitle": "EUROPE - TOP 4 REACH THE WORLD FINAL",
+  "win_text": "WINS EUROPE!",
+  "cta": "DID YOUR COUNTRY SURVIVE?",
+  "group": "europe",
+  "qualify": 4,
+  "theme": "blue",
+  "seed_base": 3000,
+  "seed": 3297
+}

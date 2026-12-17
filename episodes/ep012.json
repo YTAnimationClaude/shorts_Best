@@ -1,0 +1,39 @@
+{
+  "id": "ep012",
+  "style": "ring",
+  "title": "WORLD FINAL",
+  "subtitle": "195 COUNTRIES STARTED - 16 LEFT - 1 CHAMPION",
+  "win_text": "WORLD CHAMPION!",
+  "cta": "DID YOU CALL IT?",
+  "theme": "gold",
+  "entrants": [
+    "hu",
+    "at",
+    "mc",
+    "nl",
+    "bh",
+    "vn",
+    "sg",
+    "kr",
+    "pw",
+    "au",
+    "cr",
+    "to",
+    "mg",
+    "ly",
+    "zw",
+    "bf"
+  ],
+  "ring": {
+    "marble_r": 0.22,
+    "gap_segs": 3,
+    "grow_every": 3.5
+  },
+  "winner_seconds": [
+    20,
+    28
+  ],
+  "max_lull": 5.5,
+  "seed_base": 12000,
+  "seed": 12337
+}
