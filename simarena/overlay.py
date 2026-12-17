@@ -74,7 +74,7 @@ class _Base:
             self._text(d, (W // 2, self.title_y + 82), self.subtitle, _font(size), fill=GOLD, stroke=5)
         return ov, d
 
-    def _strip(self, ov, d, order, labels, y_flag, numbers=True):
+    def _strip(self, ov, d, order, labels, y_flag, numbers=True, leader=None):
         """Flags in ranking order, sliding as places change. order[place] = entrant index."""
         slot_w = min(124, (W - 60) // self.n)
         x0 = (W - slot_w * self.n) // 2
@@ -93,7 +93,7 @@ class _Base:
                        fill=GOLD if place == 0 else (200, 205, 220), stroke=4)
         for idx in sorted(range(self.n), key=lambda i: -self.pos[i]):  # leader drawn last, on top
             cx = x0 + self.pos[idx] * slot_w + slot_w / 2
-            lead = target[idx] == 0
+            lead = target[idx] == 0 if leader is None else idx == leader
             k = 1.14 if lead else 1.0
             w2, h2 = int(fw * k), int(fh * k)
             flag = _rounded(self.flags[idx].resize((w2, h2), Image.LANCZOS), 10)
@@ -235,15 +235,18 @@ class TerritoryOverlay(_Base):
         self.n_play = self.sim["n_play"]
         self.win_frame = self.n_play + int(0.5 * self.fps)
         self.order = list(range(self.n))
+        self.leader = 0
         self.board_y = bundle.get("board_center_px", 1045)
 
     def frame(self, f):
         ov, d = self._start(f)
         f = min(f, self.sim["n_frames"] - 1)
         counts = self.sim["counts"][min(f, self.n_play)]
-        prev = {idx: p for p, idx in enumerate(self.order)}
-        self.order = sorted(range(self.n), key=lambda i: (-counts[i], prev[i]))
-        self._strip(ov, d, self.order, [str(c) for c in counts], 296, numbers=False)
+        # the lead changes many times a second, so flags keep their places and only the
+        # highlight moves (a leader keeps the highlight on a tie)
+        if counts[self.leader] < max(counts):
+            self.leader = counts.index(max(counts))
+        self._strip(ov, d, self.order, [str(c) for c in counts], 296, numbers=False, leader=self.leader)
         left = max(0.0, (self.n_play - f) / self.fps)
         frac = left / (self.n_play / self.fps)
         hot = left <= 5.0
