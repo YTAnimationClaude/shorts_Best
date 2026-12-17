@@ -38,6 +38,9 @@ class Overlay:
         self.slot_w = min(124, (W - 60) // self.n)
         self.x0 = (W - self.slot_w * self.n) // 2
         self.pos = None  # smoothed slot position per entrant
+        self.title_size = 92
+        while _font(int(self.title_size * 1.12)).getlength(self.title) > W - 80:
+            self.title_size -= 4
         # static top gradient so text stays readable over any background
         grad = Image.new("L", (1, 520))
         for y in range(520):
@@ -59,7 +62,7 @@ class Overlay:
 
         # title, with a quick pop at the very start
         s = 1.0 + 0.12 * max(0.0, 1 - t / 0.5)
-        self._text(d, (W // 2, 205), self.title, _font(int(92 * s)), stroke=8)
+        self._text(d, (W // 2, 205), self.title, _font(int(self.title_size * s)), stroke=8)
 
         # ranking strip
         rank = self.b["sim"]["ranks"][min(f, self.b["sim"]["n_frames"] - 1)]

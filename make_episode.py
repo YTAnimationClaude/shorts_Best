@@ -22,7 +22,8 @@ from simarena.overlay import Overlay
 from simarena.sim import camera_path, simulate
 
 ROOT = Path(__file__).resolve().parent
-QUALITY = {"draft": (1 / 3, 4), "preview": (0.5, 4), "final": (1.0, 48)}   # (scale, samples)
+QUALITY = {"draft": (1 / 3, 4), "preview": (0.5, 4), "hd": (2 / 3, 4),
+           "final": (1.0, 48)}   # (scale, samples)
 LENS = 85.0
 TAIL_SECONDS = 2.6   # how long the video runs after the winner crosses the line
 

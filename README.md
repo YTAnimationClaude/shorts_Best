@@ -46,6 +46,7 @@ python tools/make_branding.py "CHANNEL NAME" "TAGLINE"
 ```
 
 Quality presets: `draft` (360x640, 4 samples), `preview` (540x960, 4 samples),
+`hd` (720x1280, 4 samples),
 `final` (1080x1920, 48 samples). Lower presets are upscaled to 1080x1920 and the
 overlay is always drawn at full resolution.
 
