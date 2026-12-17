@@ -2,13 +2,14 @@
 # Approve one finished episode and hand it to the publisher.
 #   tools/publish_episode.sh <slug> <video.mp4> "<YYYY-MM-DD HH:MM>"   (time in the channel's timezone)
 # A time in the past publishes at once; a future time is scheduled on YouTube.
+# Pass "-" as the video when it is already on its media/<slug> branch.
 set -euo pipefail
 slug="$1"; video="$2"; when="$3"
 cd "$(dirname "$0")/.."
 branch=$(git rev-parse --abbrev-ref HEAD)
 git fetch -q origin main
 git merge -q --no-edit origin/main            # picks up the publisher's own result commits
-publish/stage_media.sh "$slug" "$video"
+[ "$video" = "-" ] || publish/stage_media.sh "$slug" "$video"
 python3 - "$slug" "$when" <<'PY'
 import json, sys
 p = f"videos/{sys.argv[1]}/post.json"
