@@ -73,7 +73,7 @@ country codes from `simarena/countries.py`, or `"group"` for whole continents) a
 `seed` into the file so the same round is reproduced every time.
 
 Optional keys: `subtitle`, `win_text`, `cta` (on-screen texts), `theme` (`neon`, `ice`,
-`lava`, `blue`, `red`, `green`, `orange`, `gold`), `qualify` (ring: how many are marked
+`lava`, `blue`, `red`, `green`, `purple`, `orange`, `gold`), `qualify` (ring: how many are marked
 as qualified), `ring` (ring settings such as `grow_every`), `seconds` (flag battle length).
 
 ## Assets
