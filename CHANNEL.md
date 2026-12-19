@@ -63,19 +63,21 @@ map" wording rather than war wording; every round is decided by the physics, nev
 
 ## Release plan for episodes 3 to 12 (times in German time)
 
-| Episode | Video | Release | State on 2026-12-17 |
-|---|---|---|---|
-| 3 | Last Country Standing: Europe | Dec 17, 17:30 | public |
-| 4 | 6 Flags Battle for 1 Map | Dec 18, 01:30 | scheduled on YouTube |
-| 5 | Last Country Standing: Asia | Dec 18, 09:30 | scheduled on YouTube |
-| 6 | 12 Countries, 1 Winner: Ice Run | Dec 18, 17:30 | scheduled on YouTube |
-| 7 | Last Country Standing: Americas + Oceania | Dec 19, 01:30 | rendered, upload on Dec 18 |
-| 8 | Germany vs France vs Italy vs Spain: 4 Flags, 1 Map | Dec 19, 09:30 | rendered, upload on Dec 18 |
-| 9 | Last Country Standing: Africa | Dec 19, 17:30 | rendered, upload on Dec 18 |
-| 10 | 12 Countries, 1 Winner: Lava Run | Dec 20, 01:30 | rendered, upload on Dec 18 |
-| 11 | 8 Flags Battle for 1 Map | Dec 20, 09:30 | rendered, upload on Dec 18 |
-| 12 | World Final | Dec 20, 17:30 | rendered, upload on Dec 19 |
+All ten are uploaded; YouTube releases each one at its time.
 
-Uploads are spread over three days because the YouTube API allows about six uploads
-a day. Every finished video is stored on its `media/<slug>` branch; uploading one is
-`tools/publish_episode.sh <slug> - "<release time>"`.
+| Episode | Video | Release | Link |
+|---|---|---|---|
+| 3 | Last Country Standing: Europe | Dec 17, 17:30 | https://youtube.com/shorts/K7zi-ruz8kQ |
+| 4 | 6 Flags Battle for 1 Map | Dec 18, 01:30 | https://youtube.com/shorts/r_yK2Y9XC3A |
+| 5 | Last Country Standing: Asia | Dec 18, 09:30 | https://youtube.com/shorts/BLcAKgYitNY |
+| 6 | 12 Countries, 1 Winner: Ice Run | Dec 18, 17:30 | https://youtube.com/shorts/pgBGqj7cu2I |
+| 7 | Last Country Standing: Americas + Oceania | Dec 19, 01:30 | https://youtube.com/shorts/zPhtnnNKGT4 |
+| 8 | Germany vs France vs Italy vs Spain: 4 Flags, 1 Map | Dec 19, 09:30 | https://youtube.com/shorts/OcJoaN-ZwEo |
+| 9 | Last Country Standing: Africa | Dec 19, 17:30 | https://youtube.com/shorts/v2KJG4Jjzmc |
+| 10 | 12 Countries, 1 Winner: Lava Run | Dec 20, 01:30 | https://youtube.com/shorts/ZvIcDjlxFfU |
+| 11 | 8 Flags Battle for 1 Map | Dec 20, 09:30 | https://youtube.com/shorts/hjbX-5LMyG8 |
+| 12 | World Final | Dec 20, 17:30 | https://youtube.com/shorts/bcPgPxZ92cI |
+
+Every finished video is also stored on its `media/<slug>` branch; uploading one is
+`tools/publish_episode.sh <slug> - "<release time>"`. The YouTube API allows about six
+uploads a day, so larger batches have to be spread over several days.
